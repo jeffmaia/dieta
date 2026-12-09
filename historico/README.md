@@ -20,3 +20,4 @@ Para salvar uma nova versão: `historico/salvar.sh <versão> "descrição"`.
 - **v11-icones-na-borda** (2026-11-14 09:01): Ícones fixos em 80% ao rolar e saindo para a borda do prato, metade dentro e metade fora — [abrir](v11-icones-na-borda/index.html)
 - **v12-vazio-e-abertura** (2026-11-14 16:08): Alterações vazia com a troca de lugar animada (opção B; as 3 opções em vazio-trocas.html) e abertura do app em 750 ms — [abrir](v12-vazio-e-abertura/index.html)
 - **v13-volta-para-dieta** (2026-11-14 16:23): Corrige pratos sobrepostos ao voltar para a Dieta depois de restaurar; volta para a refeição em que estava — [abrir](v13-volta-para-dieta/index.html)
+- **v14-cardapio-corte** (2026-12-09 15:50): Cardápio do corte com 5 refeições, cerca de 1.960 kcal e 148 g de proteína, lanche pré treino de horário móvel. [abrir](v14-cardapio-corte/index.html)

@@ -8,6 +8,8 @@ const KEY = 'dieta-estado-v1';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.subs = S.subs || {};
+/* trocas e marcações do mercado valem para um cardápio só; quando o cardápio muda, começam do zero */
+if (S.plano !== (P.versao || '')) { S.subs = {}; S.mk = {}; S.plano = P.versao || ''; }
 S.dias = [7, 14].includes(S.dias) ? S.dias : 7;
 S.ui = Object.assign({ troca: 'cheia', menu: 'some' }, S.ui);
 S.mk = S.mk || {};
@@ -69,8 +71,8 @@ function linhas(ri, ii) {
     return { nome: o.nome, txt: fg(o.g * p.p) + ' g', medida: medida(o, p.p), emoji: emoji(o.nome, it.grupo), orig: false };
   });
 }
-const protRef = r => Math.round(r.itens.reduce((s, it) =>
-  s + (it.grupo ? (PROT[it.grupo] || 0) * it.porcoes : /protein/i.test(it.nome) ? SCOOP : 0), 0));
+const protRef = r => r.prot != null ? r.prot : Math.round(r.itens.reduce((s, it) =>
+  s + (it.grupo ? (PROT[it.grupo] || 0) * it.porcoes : /protein/i.test(it.nome) ? SCOOP * (it.scoops || 1) : 0), 0));
 
 function meals() {
   return R.map((r, ri) => {
@@ -79,13 +81,13 @@ function meals() {
       livre: !!it.livre, sup: !!it.suplemento, trocavel: trocavel(it),
       alterado: !!S.subs[ri + '-' + ii], linhas: linhas(ri, ii)
     }));
-    return { i: ri, nome: r.nome, hora: r.hora, kcal: r.kcal, carb: r.carb, prot: protRef(r), itens, alterada: itens.some(x => x.alterado) };
+    return { i: ri, nome: r.nome, hora: r.hora, movel: r.movel || '', kcal: r.kcal, carb: r.carb, prot: protRef(r), itens, alterada: itens.some(x => x.alterado) };
   });
 }
 const indicadores = () => [
   { v: String(P.kcalTotal), u: 'kcal', l: 'calorias' },
   { v: String(R.reduce((s, r) => s + r.carb, 0)), u: 'g', l: 'carboidrato' },
-  { v: '≈' + R.reduce((s, r) => s + protRef(r), 0), u: 'g', l: 'proteína' },
+  { v: '≈' + (P.protTotal || R.reduce((s, r) => s + protRef(r), 0)), u: 'g', l: 'proteína' },
   { v: String(R.length), u: '', l: 'refeições' }
 ];
 const nAlt = () => Object.keys(S.subs).length;
