@@ -1,49 +1,61 @@
 const DATA = {
  "plano": {
-  "titulo": "Plano alimentar de Jefferson Leonardo Maia Thiago",
+  "titulo": "Cardápio do corte de Jefferson",
   "nutricionista": "Gabriella de Freitas Braga",
   "crn": "CRN 1 8575",
-  "kcalTotal": 2489,
+  "kcalTotal": 1960,
   "refeicoes": [
    {
     "nome": "Café da manhã",
     "hora": "9h30",
     "min": 570,
-    "kcal": 554,
-    "carb": 63,
+    "kcal": 640,
+    "carb": 70,
+    "prot": 40,
     "itens": [
      {
       "nome": "Pão de forma",
       "qtd": "4 fatias, 100 g",
-      "alt": "ou 2 pães franceses",
       "grupo": "Pão",
       "porcoes": 4,
       "match": [
        "Pão de forma"
-      ]
-     },
-     {
-      "nome": "Tomate com orégano",
-      "qtd": "À vontade",
-      "livre": true
+      ],
+      "alt": "ou 2 pães franceses"
      },
      {
       "nome": "Ovos",
-      "qtd": "2 unidades",
+      "qtd": "4 unidades",
+      "alt": "mexidos",
       "grupo": "Carne ou ovo",
-      "porcoes": 0.5,
+      "porcoes": 1,
       "match": [
        "Ovos de galinha"
       ]
      },
      {
-      "nome": "Queijo mussarela",
-      "qtd": "2 fatias, 40 g",
+      "nome": "Minas frescal",
+      "qtd": "1 fatia média, 30 g",
       "grupo": "Leite",
-      "porcoes": 2,
+      "porcoes": 1,
       "match": [
-       "Mussarela"
+       "Minas frescal"
       ]
+     },
+     {
+      "nome": "Mamão",
+      "qtd": "150 g",
+      "grupo": "Fruta",
+      "porcoes": 1,
+      "match": [
+       "Mamão formosa"
+      ],
+      "alt": "ou outra fruta"
+     },
+     {
+      "nome": "Tomate com orégano",
+      "qtd": "À vontade",
+      "livre": true
      }
     ]
    },
@@ -51,14 +63,15 @@ const DATA = {
     "nome": "Almoço",
     "hora": "13h30",
     "min": 810,
-    "kcal": 421,
-    "carb": 62,
+    "kcal": 390,
+    "carb": 45,
+    "prot": 22,
     "itens": [
      {
       "nome": "Salada crua e mix de vegetais",
       "qtd": "À vontade",
-      "alt": "sal e limão",
-      "livre": true
+      "livre": true,
+      "alt": "sal e limão"
      },
      {
       "nome": "Omelete",
@@ -71,9 +84,9 @@ const DATA = {
      },
      {
       "nome": "Arroz branco",
-      "qtd": "120 g",
+      "qtd": "1,5 colh. servir, 90 g",
       "grupo": "Arroz",
-      "porcoes": 2,
+      "porcoes": 1.5,
       "match": [
        "Arroz branco cozido"
       ]
@@ -94,17 +107,27 @@ const DATA = {
       "porcoes": 1,
       "match": [
        "Uva itália"
-      ]
+      ],
+      "alt": "ou outra fruta"
      }
     ]
    },
    {
-    "nome": "Lanche da tarde",
-    "hora": "15h30",
-    "min": 930,
-    "kcal": 361,
+    "nome": "Lanche pré treino",
+    "hora": "16h30",
+    "min": 990,
+    "kcal": 455,
     "carb": 48,
+    "prot": 50,
+    "movel": "Entre 16h e 17h, ou 1 a 2 horas antes do treino",
     "itens": [
+     {
+      "nome": "Whey protein",
+      "qtd": "2 scoops",
+      "alt": "batidos em água",
+      "suplemento": true,
+      "scoops": 2
+     },
      {
       "nome": "Cuscuz ou tapioca",
       "qtd": "46 g",
@@ -116,53 +139,12 @@ const DATA = {
       ]
      },
      {
-      "nome": "Queijo mussarela",
-      "qtd": "20 g",
+      "nome": "Ricota",
+      "qtd": "1,5 fatia média, 53 g",
       "grupo": "Leite",
       "porcoes": 1,
       "match": [
-       "Mussarela"
-      ]
-     },
-     {
-      "nome": "Mamão",
-      "qtd": "150 g",
-      "grupo": "Fruta",
-      "porcoes": 1,
-      "match": [
-       "Mamão formosa"
-      ]
-     },
-     {
-      "nome": "Body Protein",
-      "qtd": "1 scoop",
-      "suplemento": true
-     }
-    ]
-   },
-   {
-    "nome": "Lanche 2",
-    "hora": "17h00",
-    "min": 1020,
-    "kcal": 426,
-    "carb": 61,
-    "itens": [
-     {
-      "nome": "Pão de forma",
-      "qtd": "2 fatias, 50 g",
-      "grupo": "Pão",
-      "porcoes": 2,
-      "match": [
-       "Pão de forma"
-      ]
-     },
-     {
-      "nome": "Queijo mussarela",
-      "qtd": "2 fatias, 40 g",
-      "grupo": "Leite",
-      "porcoes": 2,
-      "match": [
-       "Mussarela"
+       "Ricota"
       ]
      },
      {
@@ -175,13 +157,10 @@ const DATA = {
       ]
      },
      {
-      "nome": "Mel",
-      "qtd": "15 g",
-      "grupo": "Açúcar",
-      "porcoes": 1,
-      "match": [
-       "Mel"
-      ]
+      "nome": "Creatina",
+      "qtd": "5 g",
+      "alt": "na batida",
+      "suplemento": true
      }
     ]
    },
@@ -189,41 +168,41 @@ const DATA = {
     "nome": "Jantar",
     "hora": "21h00",
     "min": 1260,
-    "kcal": 332,
-    "carb": 50,
+    "kcal": 300,
+    "carb": 23,
+    "prot": 21,
     "itens": [
      {
       "nome": "Salada crua e mix de vegetais",
       "qtd": "À vontade",
-      "alt": "sal e limão",
-      "livre": true
+      "livre": true,
+      "alt": "sal e limão"
      },
      {
       "nome": "Ovos",
-      "qtd": "2 unidades, cerca de 165 g",
+      "qtd": "2 unidades",
       "grupo": "Carne ou ovo",
       "porcoes": 0.5,
       "match": [
        "Ovos de galinha"
-      ],
-      "nota": "O plano original previa carne bovina aqui. Substituído por ovo, equivalente do mesmo grupo, porque Jeff é vegetariano."
-     },
-     {
-      "nome": "Arroz branco",
-      "qtd": "120 g",
-      "grupo": "Arroz",
-      "porcoes": 2,
-      "match": [
-       "Arroz branco cozido"
       ]
      },
      {
-      "nome": "Melão",
-      "qtd": "240 g",
-      "grupo": "Fruta",
+      "nome": "Minas frescal",
+      "qtd": "1 fatia média, 30 g",
+      "grupo": "Leite",
       "porcoes": 1,
       "match": [
-       "Melão"
+       "Minas frescal"
+      ]
+     },
+     {
+      "nome": "Arroz branco",
+      "qtd": "1,5 colh. servir, 90 g",
+      "grupo": "Arroz",
+      "porcoes": 1.5,
+      "match": [
+       "Arroz branco cozido"
       ]
      }
     ]
@@ -232,21 +211,27 @@ const DATA = {
     "nome": "Ceia",
     "hora": "23h00",
     "min": 1380,
-    "kcal": 393,
-    "carb": 43,
+    "kcal": 175,
+    "carb": 14,
+    "prot": 15,
     "itens": [
      {
-      "nome": "Iogurte triplo zero",
-      "qtd": "340 g",
+      "nome": "Iogurte natural",
+      "qtd": "1 pote, 170 g",
       "grupo": "Leite",
-      "porcoes": 2
+      "porcoes": 1,
+      "match": [
+       "Iogurte natural"
+      ]
      },
      {
-      "nome": "Mix de frutas",
-      "qtd": "300 g",
-      "alt": "exceto banana, abacate e coco",
-      "grupo": "Fruta",
-      "porcoes": 2
+      "nome": "Leite em pó desnatado",
+      "qtd": "2 colh. sopa, 20 g",
+      "grupo": "Leite",
+      "porcoes": 1,
+      "match": [
+       "Leite em pó desnatado"
+      ]
      },
      {
       "nome": "Chia",
@@ -255,18 +240,7 @@ const DATA = {
       "porcoes": 1,
       "match": [
        "Chia"
-      ],
-      "nota": "O plano chama de Gordura, mas a chia aparece na lista dentro do grupo Castanha, que é de onde vêm as trocas abaixo."
-     },
-     {
-      "nome": "Creatina",
-      "qtd": "5 g",
-      "suplemento": true
-     },
-     {
-      "nome": "Body Protein",
-      "qtd": "1 scoop",
-      "suplemento": true
+      ]
      }
     ]
    }
@@ -284,7 +258,10 @@ const DATA = {
     "nome": "Chá de maçã com canela",
     "preparo": "Meio litro de água, 4 cascas de maçã vermelha e 2 paus de canela. Infusão de 5 a 10 minutos."
    }
-  ]
+  ],
+  "versao": "corte-2026-12-09",
+  "origem": "Montado pelo Jeff em 9 de dezembro de 2026 com a lista de equivalentes da nutricionista Gabriella de Freitas Braga, CRN 1 8575",
+  "protTotal": 148
  },
  "grupos": {
   "Pão": {
