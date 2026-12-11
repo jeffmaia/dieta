@@ -11,7 +11,7 @@ const DATA = {
     "min": 570,
     "kcal": 640,
     "carb": 70,
-    "prot": 40,
+    "prot": 39,
     "itens": [
      {
       "nome": "Pão de forma",
@@ -25,19 +25,19 @@ const DATA = {
      },
      {
       "nome": "Ovos",
-      "qtd": "4 unidades",
+      "qtd": "3 unidades",
       "alt": "mexidos",
       "grupo": "Carne ou ovo",
-      "porcoes": 1,
+      "porcoes": 0.75,
       "match": [
        "Ovos de galinha"
       ]
      },
      {
       "nome": "Minas frescal",
-      "qtd": "1 fatia média, 30 g",
+      "qtd": "2 fatias médias, 60 g",
       "grupo": "Leite",
-      "porcoes": 1,
+      "porcoes": 2,
       "match": [
        "Minas frescal"
       ]
@@ -259,9 +259,9 @@ const DATA = {
     "preparo": "Meio litro de água, 4 cascas de maçã vermelha e 2 paus de canela. Infusão de 5 a 10 minutos."
    }
   ],
-  "versao": "corte-2026-12-09",
+  "versao": "corte-2026-12-11",
   "origem": "Montado pelo Jeff em 9 de dezembro de 2026 com a lista de equivalentes da nutricionista Gabriella de Freitas Braga, CRN 1 8575",
-  "protTotal": 148
+  "protTotal": 147
  },
  "grupos": {
   "Pão": {
