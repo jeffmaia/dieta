@@ -22,3 +22,4 @@ Para salvar uma nova versão: `historico/salvar.sh <versão> "descrição"`.
 - **v13-volta-para-dieta** (2026-11-14 16:23): Corrige pratos sobrepostos ao voltar para a Dieta depois de restaurar; volta para a refeição em que estava — [abrir](v13-volta-para-dieta/index.html)
 - **v14-cardapio-corte** (2026-12-09 15:50): Cardápio do corte com 5 refeições, cerca de 1.960 kcal e 148 g de proteína, lanche pré treino de horário móvel. [abrir](v14-cardapio-corte/index.html)
 - **v15-icone-do-app** (2026-12-09 22:45): Ícone do app, opção 1 Prato do dia, como favicon e ícone de tela inicial [abrir](v15-icone-do-app/index.html)
+- **v16-tres-ovos-no-cafe** (2026-12-11 13:55): Café da manhã com 3 ovos e 2 fatias de minas frescal; 7 ovos por dia, cerca de 1.960 kcal e 147 g de proteína — [abrir](v16-tres-ovos-no-cafe/index.html)
