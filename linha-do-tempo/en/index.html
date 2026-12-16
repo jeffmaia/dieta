@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diet app · from friction to plate</title>
+<meta name="description" content="Case study by Jeff Maia. How a meal plan in an HTML file became a diet app used every day, across thirteen versions.">
+<meta property="og:title" content="Diet app · from friction to plate">
+<meta property="og:description" content="How a meal plan in an HTML file became a diet app used every day, across thirteen versions.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://jeffmaia.github.io/dieta/linha-do-tempo/en/">
+<link rel="canonical" href="https://jeffmaia.github.io/dieta/linha-do-tempo/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://jeffmaia.github.io/dieta/linha-do-tempo/">
+<link rel="alternate" hreflang="en" href="https://jeffmaia.github.io/dieta/linha-do-tempo/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6EA;--fg:#3A2618;--muted:#8A7461;--line:#EBDAC5;--surface:#FFFBF5;--accent:#E8452C;
+  --c0:#FFD166;--c1:#FFB4A2;--c2:#B8E0D2;--c3:#CDB4DB;--c4:#A2D2FF;--c5:#FFC8DD;
+  --font:"IBM Plex Sans",system-ui,sans-serif;--display:"Fredoka",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.travado{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* capa */
+.capa{padding:64px 0 36px}
+.capa .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.capa h1{font-size:clamp(40px,6vw,68px);margin:12px 0 18px}
+.capa .lead{font-size:18px;max-width:520px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.stats div{width:96px;height:96px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--c)}
+.stats b{font-family:var(--display);font-size:28px;font-weight:600;line-height:1}
+.stats span{font-size:11.5px;font-weight:500;margin-top:3px}
+.prato-hero{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
+.prato-hero .mancha{position:absolute;inset:-6% -10%;background:var(--c0);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;animation:gira 26s linear infinite}
+.prato-hero .pr{position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 16px 34px rgba(58,38,24,.18),inset 0 0 0 12px #fff,inset 0 0 0 14px var(--line)}
+.prato-hero .anel{position:absolute;inset:0;animation:gira 40s linear infinite}
+.prato-hero .bo{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 40%,#fff);transform:rotate(var(--a)) translateX(110px) rotate(calc(-1*var(--a)))}
+.prato-hero .bo svg{width:66px;height:66px;animation:gira 40s linear infinite reverse}
+.prato-hero .ct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.prato-hero .ct b{font-family:var(--display);font-size:24px;font-weight:600;line-height:1}
+.prato-hero .ct span{font-size:12.5px;color:var(--muted);margin-top:4px}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.prato-hero *{animation:none!important}}
+
+/* trilho */
+.trilho-wrap{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.trilho{display:flex;gap:6px;overflow-x:auto;padding:12px 24px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.no{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:5px 15px 5px 5px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);transition:background .2s,border-color .2s}
+.no i{font-style:normal;min-width:34px;height:34px;padding:0 8px;white-space:nowrap;border-radius:999px;display:grid;place-items:center;background:var(--c);font-family:var(--display);font-weight:600;font-size:14px}
+.no span{font-size:14px;font-weight:600;white-space:nowrap}
+.no[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.no.lado i{background:transparent;border:1.5px dashed var(--muted)}
+
+/* fase */
+.fase{padding:44px 0 20px;scroll-margin-top:66px}
+.fase-grid{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:56px;align-items:start}
+.fase-txt h2{font-size:clamp(30px,4vw,44px);margin:8px 0 12px}
+.fase-txt .res{font-size:18px;max-width:600px}
+.citacao{margin-top:20px;padding:14px 18px 14px 20px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);border-radius:0 18px 18px 0;font-size:15.5px;max-width:620px}
+.citacao cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:6px}
+.porques{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.porques li{padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.4}
+.porques b{display:block;color:var(--fg);font-size:15px;font-weight:600;margin-bottom:4px;line-height:1.25}
+.telas-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 12px}
+.telas-h small{font-size:13px;color:var(--muted)}
+.telas{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px 12px}
+.tela-b{display:flex;flex-direction:column;gap:7px;text-align:left}
+.tela-b .th{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:600/1298;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.tela-b img{width:100%;height:100%;object-fit:cover}
+.tela-b:hover .th{transform:translateY(-2px)}
+.tela-b[aria-pressed="true"] .th{box-shadow:0 0 0 3px var(--fg)}
+.tela-b.larga{grid-column:span 3}
+.tela-b.larga .th{aspect-ratio:16/10;height:auto}
+.tela-b span{font-size:13px;font-weight:600;line-height:1.25}
+.tela-b span small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.nav-fase{display:flex;gap:8px;margin-top:28px}
+.btn{border-radius:999px;background:var(--fg);color:var(--bg);padding:9px 16px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn.sec{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+
+/* celular */
+.lado-fone{position:sticky;top:86px}
+.fone{width:326px;margin:0 auto;border-radius:46px;padding:10px;background:var(--fg);box-shadow:0 24px 50px rgba(58,38,24,.28)}
+.tela{width:306px;height:640px;border-radius:36px;overflow:hidden;background:#fff;position:relative}
+.tela iframe{position:absolute;left:0;top:0;width:390px;height:816px;border:0;transform:scale(.7846);transform-origin:0 0;background:#fff}
+.legenda{font-size:12.5px;color:var(--muted);text-align:center;margin:12px auto 0;max-width:300px}
+.legenda b{color:var(--fg);font-weight:600}
+
+/* lado a lado */
+section.sec{padding:76px 0 10px}
+.sec-head{max-width:640px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);margin:8px 0 10px}
+.sec-head p{color:var(--muted);font-size:16.5px}
+.comp{overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
+.comp table{border-collapse:separate;border-spacing:12px 0;margin-left:-12px}
+.comp th{font-family:var(--display);font-weight:600;font-size:16px;text-align:left;padding:0 0 10px;white-space:nowrap}
+.comp th small{display:block;font-family:var(--font);font-size:11.5px;font-weight:500;color:var(--muted)}
+.comp th.lin{font-size:13px;font-family:var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);vertical-align:middle;padding-right:4px;width:84px}
+.comp td{padding:0 0 18px;vertical-align:top}
+.comp td .th{width:150px;border-radius:18px;overflow:hidden;aspect-ratio:600/1298;box-shadow:0 0 0 1px var(--line);background:#fff}
+.comp td img{width:100%;height:100%;object-fit:cover}
+.comp td button{display:block;transition:transform .2s}
+.comp td button:hover{transform:translateY(-2px)}
+.vazio{width:150px;aspect-ratio:600/1298;border-radius:18px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:12.5px;text-align:center;padding:12px}
+
+/* perguntas */
+.perguntas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pergunta{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:26px;background:color-mix(in srgb,var(--c) 28%,#fff)}
+.pergunta q{quotes:none;font-family:var(--display);font-size:20px;font-weight:600;line-height:1.15;text-wrap:balance}
+.pergunta .f{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.pergunta .f::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--fg)}
+
+/* ícones */
+details.ics{margin-top:4px}
+details.ics summary{cursor:pointer;list-style:none;display:inline-flex}
+details.ics summary::-webkit-details-marker{display:none}
+.amostra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ic-c{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 38%,#fff)}
+.ic-c svg{width:50px;height:50px}
+.ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px 10px;margin-top:20px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;line-height:1.2;color:var(--muted)}
+.ic .ic-c{width:76px;height:76px}.ic svg{width:58px;height:58px}
+
+/* volta ao portfólio */
+.topo{padding:18px 0 0}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.idioma{display:flex;align-items:center;gap:2px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.idioma a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 6px;border-radius:999px;color:var(--muted);text-decoration:none;letter-spacing:.06em}
+.idioma a:hover{color:var(--fg)}
+.idioma a[aria-current]{color:var(--fg);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.btn-portfolio{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px 10px 14px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14.5px;font-weight:600;text-decoration:none;box-shadow:0 6px 16px rgba(58,38,24,.16);transition:transform .2s,box-shadow .2s}
+.btn-portfolio:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(58,38,24,.22)}
+.btn-portfolio .seta-v{font-size:17px;line-height:1}
+.capa{padding-top:36px}
+footer .btn-portfolio{margin-top:18px}
+footer{padding:64px 0 72px;color:var(--muted);font-size:14px}
+footer .wrap{border-top:1px solid var(--line);padding-top:22px}
+
+/* ampliar */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(32,20,12,.82);display:none;align-items:center;justify-content:center;gap:20px;padding:24px}
+.lb.on{display:flex}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{height:min(84vh,1298px);width:auto;max-width:86vw;border-radius:28px;background:#fff;object-fit:contain}
+.lb figcaption{color:#fff;font-size:14px;text-align:center}
+.lb figcaption b{font-family:var(--display);font-size:18px;font-weight:600;display:block}
+.lb .seta{width:48px;height:48px;border-radius:50%;background:rgba(255,246,234,.14);color:#fff;font-size:22px;flex:0 0 auto}
+.lb .fechar{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,246,234,.14);color:#fff;font-size:22px}
+.lb .acoes{display:flex;gap:8px}
+.lb .btn{background:var(--bg);color:var(--fg)}
+.lb .seta:disabled{visibility:hidden}
+.lb img#lbImg{height:min(76vh,1298px)}
+.lb .viz{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.6;transition:opacity .2s,transform .2s;flex:0 0 auto}
+.lb .viz:hover{opacity:1;transform:translateY(-3px)}
+.lb .viz[hidden]{display:flex;visibility:hidden}
+.lb .viz img{height:min(52vh,900px);width:auto;border-radius:20px}
+.lb .viz span{color:#fff;font-size:13px;font-weight:600}
+.cta{display:flex;align-items:center;gap:12px;margin-top:26px}
+.cta small{font-size:13px;color:var(--muted)}
+.btn.grande{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;font-size:15px;text-decoration:none}
+section.necess{padding:20px 0 56px}
+#lado .sec-head{margin-bottom:22px}
+@media (max-width:1100px){.lb .viz{display:none!important}}
+
+@media (max-width:980px){
+  .capa .wrap{grid-template-columns:1fr}
+  .prato-hero{width:min(100%,300px)}
+  .fase-grid{grid-template-columns:1fr;gap:32px}
+  .lado-fone{position:static;order:-1}
+  .porques{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}.trilho{padding:10px 16px}
+  .fone{width:300px}.tela{width:280px;height:600px}.tela iframe{transform:scale(.7179)}
+  .lb .seta{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topo" aria-label="Portfolio"><div class="wrap"><a class="btn-portfolio" href="https://jeffmaia.github.io/portfolio/"><span class="seta-v" aria-hidden="true">←</span>Back to portfolio</a><div class="idioma" aria-label="Language"><a href="../" hreflang="pt-BR" lang="pt-BR" data-idioma>PT</a><span aria-hidden="true">|</span><a href="./" hreflang="en" aria-current="page">EN</a></div></div></nav>
+
+<header class="capa">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Case study · diet app</div>
+      <h1>From friction<br>to&nbsp;plate</h1>
+      <p class="lead">A meal plan in an HTML file became the app I check on my phone every day. Thirteen versions, each one answering a pain point from real use.</p>
+      <div class="stats" aria-label="Project numbers">
+        <div style="--c:var(--c0)"><b>13</b><span>versions</span></div>
+        <div style="--c:var(--c1)"><b>5</b><span>concepts</span></div>
+        <div style="--c:var(--c2)"><b>33</b><span>screens</span></div>
+        <div style="--c:var(--c4)"><b>151</b><span>icons</span></div>
+      </div>
+      <div class="cta"><a class="btn grande" href="../../conceitos/4-prato.html">Open the app <span aria-hidden="true">→</span></a><small>current version, v12 (in Portuguese)</small></div>
+    </div>
+    <div class="prato-hero" aria-hidden="true">
+      <div class="mancha"></div><div class="pr"></div><div class="anel" id="anel"></div>
+      <div class="ct"><b>Lunch</b><span>recognize it by the drawing</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="sec necess" id="perguntas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Needs</div>
+      <h2>What I needed to solve</h2>
+      <p>Five needs from my day to day with the diet. Each version below answers one or more of them.</p>
+    </div>
+    <div class="perguntas" id="perguntasGrid"></div>
+  </div>
+</section>
+
+<div class="trilho-wrap">
+  <nav class="trilho" id="trilho" role="tablist" aria-label="Versions"></nav>
+</div>
+
+<main>
+  <div class="wrap" id="faseWrap"><article class="fase" id="fase"></article></div>
+
+  <section class="fase" id="lado" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Screen by screen</div>
+        <h2>The same screen in every version</h2>
+        <p>Tap a screen to enlarge it: the previous and next versions show up on either side. From there you can open the interactive version.</p>
+      </div>
+      <div class="comp" id="comp"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="icones">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Library</div>
+        <h2>151 icons, one per food</h2>
+        <p>Emoji can’t tell brie from cottage cheese. Every item in the diet and every substitute got its own drawing, in the food’s real colors.</p>
+      </div>
+      <div class="amostra" id="amostra"></div>
+      <details class="ics" id="ics"><summary class="btn sec">See all 151</summary><div class="ic-grid" id="icGrid"></div></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Each version is a saved copy of the app at that moment, in <code>historico/</code>. The screenshots were taken from those copies, and the phone runs the real version. The app itself is in Portuguese.<br><a class="btn-portfolio" href="https://jeffmaia.github.io/portfolio/"><span class="seta-v" aria-hidden="true">←</span>Back to portfolio</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screen">
+  <button class="fechar" id="lbX" aria-label="Close">×</button>
+  <button class="seta" id="lbA" aria-label="Previous">‹</button>
+  <button class="viz" id="lbVA" aria-label="Previous version"><img alt=""><span></span></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><div class="acoes"><button class="btn" id="lbAbrir">Open interactive</button></div></figure>
+  <button class="viz" id="lbVP" aria-label="Next version"><img alt=""><span></span></button>
+  <button class="seta" id="lbP" aria-label="Next">›</button>
+</div>
+
+<script src="../../conceitos/icones/a.js"></script>
+<script src="../../conceitos/icones/b.js"></script>
+<script src="../../conceitos/icones/c.js"></script>
+<script>
+const CORES = ['#FFD166','#FFB4A2','#B8E0D2','#CDB4DB','#A2D2FF','#FFC8DD'];
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const H = '../../historico/';
+
+/* t: screen = [image, label, detail, page, actions] */
+const FASES = [
+ { id:'v0', n:'v0', nome:'Original', cor:0,
+   titulo:'Good for reading, not for using',
+   resumo:'A single HTML file with the diet baked in: a long scroll, stats at the top and a swap button on every item.',
+   citacao:'It scrolls automatically based on the time of day, but I keep changing my meal times, so it gets in the way more than it helps.',
+   porques:[['Scroll by the clock','Meal times change every week, so the automation turned into noise.'],['Crowded top','Stats and profile text don’t help me decide what to eat right now.'],['Limited swaps','One item at a time, always the full portion, and nothing was saved.']],
+   telas:[['v0_topo','Home','stats at the top','../../plano-alimentar-jefferson.html',[]],['v0_lista','Meals','long scroll','../../plano-alimentar-jefferson.html',['rolar:640']],['v0_troca','Swap','one item, full portion','../../plano-alimentar-jefferson.html',['orig-troca']]] },
+
+ { id:'v1', n:'v1', nome:'Five concepts', cor:1,
+   titulo:'Five ways to show the same day',
+   resumo:'Five prototypes with the real diet and the same new features. Pick by use, not by first idea.',
+   citacao:'Instead of building the whole app, let’s have at least five options to play with, debate and discuss.',
+   porques:[['Visuals first','That was what bothered me most. No point building features on a layout we might throw away.'],['Five, not one','Debating prototypes is cheaper than fixing a finished app.'],['Same features','Multi item swaps, partial swaps, saved swaps, changes and grocery list in all of them.']],
+   telas:[['v1_1-palco','Stage','one meal per screen',H+'v1-cinco-conceitos/1-palco.html',[]],['v1_2-editorial','Editorial','magazine scroll',H+'v1-cinco-conceitos/2-editorial.html',[]],['v1_3-linha','Day line','the day on one line',H+'v1-cinco-conceitos/3-linha.html',[]],['v1_4-prato','Plate','food around the plate',H+'v1-cinco-conceitos/4-prato.html',[]],['v1_5-vidro','Glass','iOS look',H+'v1-cinco-conceitos/5-vidro.html',[]],
+     ['v1_troca','Swap','in a sheet',H+'v1-cinco-conceitos/4-prato.html',['troca']],['v1_alteracoes','Changes','original crossed out',H+'v1-cinco-conceitos/4-prato.html',['troca','opcao','salvar','view:alteracoes']],['v1_mercado','Groceries','the week’s list',H+'v1-cinco-conceitos/4-prato.html',['view:mercado']]] },
+
+ { id:'v2', n:'v2', nome:'Full screen swap', cor:2,
+   titulo:'Three finalists and a swap that hides nothing',
+   resumo:'Stage, Plate and Glass moved on. The swap left the sheet and took over the screen; the menu now hides on scroll.',
+   citacao:'When I tap search, it should stay up at the top, and as I type I get more room to see the results.',
+   porques:[['Full screen','The sheet covered half the screen, including what I wanted to compare.'],['Field on top','With the keyboard open, what matters is seeing the results.'],['Hiding menu','Fixed navigation was stealing space from the meal.']],
+   telas:[['v2_troca_1-palco','Stage','full screen swap',H+'v2-troca-tela-cheia/1-palco.html',['troca']],['v2_troca_4-prato','Plate','full screen swap',H+'v2-troca-tela-cheia/4-prato.html',['troca']],['v2_troca_5-vidro','Glass','full screen swap',H+'v2-troca-tela-cheia/5-vidro.html',['troca']],['v2_menu_botao','Menu as a button','one of three modes',H+'v2-troca-tela-cheia/4-prato.html',['ui:menu:botao']]] },
+
+ { id:'v3', n:'v3', nome:'Plate transitions', cor:3,
+   titulo:'Plate wins: recognize food by its drawing',
+   resumo:'A meal carousel, 151 custom icons, a still plate with color spinning behind it and four list layouts to compare.',
+   citacao:'We need a specific icon for each of these things, and it has to be big and recognizable.',
+   porques:[['Custom icons','A generic emoji can’t tell one cheese from another.'],['Still plate','The bigger plate cropped the scene; now only the color turns between meals.'],['Four lists','Testing which layout makes the most of the new icons.']],
+   telas:[['v3_prato','Plate','carousel',H+'v3-prato-transicoes/4-prato.html',[]],['v3_lista_linhas','Rows','list A',H+'v3-prato-transicoes/4-prato.html',['ui:lista:linhas','rolar:430']],['v3_lista_cartoes','Cards','list B',H+'v3-prato-transicoes/4-prato.html',['ui:lista:cartoes','rolar:430']],['v3_lista_mosaico','Mosaic','list C',H+'v3-prato-transicoes/4-prato.html',['ui:lista:mosaico','rolar:430']],['v3_lista_pilulas','Pills','list D',H+'v3-prato-transicoes/4-prato.html',['ui:lista:pilulas','rolar:430']],['v3_troca','Swap','with the icons',H+'v3-prato-transicoes/4-prato.html',['troca']],['v3_mercado','Groceries','with check offs',H+'v3-prato-transicoes/4-prato.html',['view:mercado']]] },
+
+ { id:'v4', n:'v4', nome:'Spinning plate', cor:4,
+   titulo:'Real use, fine tuning',
+   resumo:'Scrolling stopped jittering, every meal now spins like lunch did, and pills became the default list.',
+   citacao:'I liked the lunch one: as I swipe, the icons spin along with it. It feels like one unit.',
+   porques:[['Steady scroll','The plate and background shook while scrolling the page.'],['One spin','The lunch transition felt unified, so it became the rule.'],['Handy groceries','Check all, 7 or 14 days, and a light motion when crossing an item off.']],
+   telas:[['v4_prato','Plate','every meal spins',H+'v4-prato-giro/4-prato.html',[]],['v4_lista','Pills','default list',H+'v4-prato-giro/4-prato.html',['rolar:430']],['v4_mercado','Groceries','checked items',H+'v4-prato-giro/4-prato.html',['view:mercado','marcar']]] },
+
+ { id:'v5', n:'v5–v11', nome:'Motion', cor:5,
+   titulo:'A plate that spins, shrinks and follows your finger',
+   resumo:'Seven versions of pure motion: the icons turn as one ring, the plate shrinks as you scroll and, off the phone, the app opens inside an iPhone frame.',
+   citacao:'The icons are overlapping each other. We need to start animating everything together so they don’t overlap.',
+   porques:[['Rigid ring · v5','Each icon started at its own moment and bumped into the still ones. Now the whole ring turns together.'],['Frame · v6–v7','On a computer, the app opens in an iPhone with a QR code for your phone; you can drag it with the mouse.'],['Shrinking plate · v8–v11','As you scroll, the plate makes room for the list, shrinks from the top and the icons move to the edge.']],
+   telas:[['v5_prato','Rigid ring','v5 · breakfast',H+'v5-anel-rigido/4-prato.html',[]],['v5_almoco','Spin','v5 · next meal',H+'v5-anel-rigido/4-prato.html',['proxima']],['v6_moldura','iPhone frame','v6 · off the phone',null,[],'larga'],['v8_rolar300','Shrinks on scroll','v8 · down to 50%',H+'v8-encolhe-ao-rolar/4-prato.html',['rolar:300']],['v9_rolar300','Pinned plate','v9 · shrinks in place',H+'v9-prato-preso-encolhe/4-prato.html',['rolar:300']],['v10_rolar300','Shrinks from the top','v10 · list rises with it',H+'v10-encolhe-pelo-topo/4-prato.html',['rolar:300']],['v11_rolar180','Icons on the edge','v11 · icons on the edge',H+'v11-icones-na-borda/4-prato.html',['rolar:180']],['v5_troca','Swap','full screen',H+'v11-icones-na-borda/4-prato.html',['troca']],['v5_alteracoes','Changes','original kept',H+'v11-icones-na-borda/4-prato.html',['troca','opcao','salvar','view:alteracoes']],['v5_mercado','Groceries','7 or 14 days',H+'v11-icones-na-borda/4-prato.html',['view:mercado']]] },
+ { id:'v12', n:'v12', nome:'Empty state', cor:0,
+   titulo:'When there are no swaps yet, show what swapping is',
+   resumo:'The empty Changes screen used to be just gray text. Now a looping animation shows a food from the plate trading places with an option from the same group, plus a button back to the diet.',
+   citacao:'An illustration that shows one food being replaced by another. It could even be motion, a short little animation.',
+   porques:[['An empty state that teaches','If you haven’t swapped anything yet, you see what a swap does instead of a dead end message.'],['Three paths','Swapping plate, Trading places and From → to, compared side by side on the phone.'],['Trading places','Option B won: the real icons spin along the arrows of the swap badge, rice → sweet potato → cassava.']],
+   telas:[['v12_vazio','Empty Changes','v12 · looping',H+'v12-vazio-e-abertura/4-prato.html',['pular','view:alteracoes']],['v12_vazio_b','Trading places','v12 · mid spin',H+'v12-vazio-e-abertura/4-prato.html',['pular','view:alteracoes']],['v12_opcoes','The three options','A, B and C side by side',null,[],'larga']] },
+];
+const TELAS = {}; FASES.forEach(f => f.telas.forEach(t => TELAS[t[0]] = { f, t }));
+
+const COMP = [
+  ['Diet',       ['v0_topo','v1_4-prato','v2_menu_botao','v3_prato','v4_prato','v5_prato',null]],
+  ['On scroll',  ['v0_lista',null,null,'v3_lista_pilulas','v4_lista','v11_rolar180',null]],
+  ['Swap',       ['v0_troca','v1_troca','v2_troca_4-prato','v3_troca',null,'v5_troca',null]],
+  ['Groceries',  [null,'v1_mercado',null,'v3_mercado','v4_mercado','v5_mercado',null]],
+  ['Changes',    [null,'v1_alteracoes',null,null,null,'v5_alteracoes','v12_vazio']],
+];
+
+const PERGUNTAS = [
+ ['How much pasta makes up my serving of rice?','Partial, proportional swap',0],
+ ['What do I need to buy for the week?','Grocery list with swaps',2],
+ ['Can I swap the rice and beans at once?','Multi item swap',1],
+ ['I swapped the beans for a while. What about the original diet?','Saved swaps and restore',4],
+ ['What did I change from the diet?','Changes page',5],
+];
+
+/* English labels for the food icons; the keys stay in Portuguese because they name the drawings */
+const NOMES = {
+ 'Cuscuz de milho':'Corn couscous','Pão bisnaguinha':'Mini soft rolls','Pão de forma':'Sliced bread','Pão de forma integral':'Whole wheat sliced bread','Pão francês':'French roll','Pipoca com sal':'Salted popcorn','Biscoito de arroz grande':'Large rice cake','Farelo de aveia':'Oat bran','Farelo de trigo':'Wheat bran','Farinha de aveia':'Oat flour','Tapioca':'Tapioca','Germe de trigo':'Wheat germ','Granola':'Granola','Quinua em flocos':'Quinoa flakes',
+ 'Ovos de galinha':'Eggs',
+ 'Arroz branco cozido':'Cooked white rice','Arroz integral cozido':'Cooked brown rice','Banana da terra assada':'Baked plantain','Batata baroa cozida':'Cooked arracacha','Batata doce cozida':'Cooked sweet potato','Batata inglesa cozida':'Cooked potato','Cará cozido':'Cooked yam','Farinha de mandioca':'Cassava flour','Farofa':'Farofa','Inhame cozido':'Cooked taro','Macarrão cozido':'Cooked pasta','Macarrão integral cozido':'Cooked whole wheat pasta','Mandioca cozida':'Cooked cassava','Milho verde cozido':'Cooked sweet corn',
+ 'Ervilha seca ou vagem cozida':'Cooked split peas or green beans','Feijão branco cozido':'Cooked white beans','Feijão cozido':'Cooked beans','Grão de bico cozido':'Cooked chickpeas','Lentilha cozida':'Cooked lentils','Salada de feijão fradinho':'Black eyed pea salad','Tutu':'Tutu (bean mash)',
+ 'Leite desnatado':'Skim milk','Leite integral':'Whole milk','Leite semidesnatado':'Low fat milk','Leite em pó desnatado':'Skim milk powder','Leite em pó integral':'Whole milk powder','Leite em pó semidesnatado':'Low fat milk powder','Brie':'Brie','Camembert':'Camembert','Cottage':'Cottage cheese','Gorgonzola':'Gorgonzola','Minas frescal':'Minas fresh cheese','Minas meia cura':'Semi cured Minas cheese','Mussarela':'Mozzarella','Parmesão':'Parmesan','Prato':'Prato cheese','Provolone':'Provolone','Ricota':'Ricotta','Tofu':'Tofu','Coalhada integral':'Whole milk curd','Cream cheese':'Cream cheese','Creme de ricota':'Ricotta spread','Iogurte natural':'Plain yogurt','Requeijão cremoso':'Requeijão (cheese spread)',
+ 'Abacate':'Avocado','Abacaxi':'Pineapple','Acerola':'Acerola','Açaí, polpa com glucose':'Açaí pulp, sweetened','Água de coco':'Coconut water','Ameixa fresca':'Fresh plum','Banana':'Banana','Caju':'Cashew fruit','Caqui':'Persimmon','Cereja':'Cherry','Coco cru':'Raw coconut','Damasco':'Apricot','Figo':'Fig','Framboesa':'Raspberry','Fruta do conde':'Sugar apple','Goiaba':'Guava','Jabuticaba':'Jabuticaba','Jaca':'Jackfruit','Kiwi':'Kiwi','Laranja':'Orange','Maçã':'Apple','Mamão formosa':'Papaya','Manga':'Mango','Maracujá':'Passion fruit','Melancia':'Watermelon','Melão':'Melon','Morango':'Strawberry','Nectarina':'Nectarine','Pera':'Pear','Pêssego':'Peach','Pitanga':'Surinam cherry','Salada de frutas':'Fruit salad','Tangerina ou mexerica':'Tangerine','Uva itália':'Italia grape','Abacaxi seco':'Dried pineapple','Ameixa seca':'Prune','Banana passa':'Dried banana','Damasco seco':'Dried apricot','Figo seco':'Dried fig','Maçã desidratada':'Dried apple','Uva passa':'Raisins',
+ 'Abóbora':'Pumpkin','Abobrinha':'Zucchini','Brócolis':'Broccoli','Cenoura':'Carrot','Chuchu':'Chayote','Jiló':'Scarlet eggplant','Quiabo':'Okra','Vagem':'Green beans',
+ 'Amêndoa com sal':'Salted almonds','Amendoim com sal':'Salted peanuts','Avelã':'Hazelnut','Azeitona':'Olive','Castanha europeia cozida':'Cooked chestnut','Castanha de caju com sal':'Salted cashews','Castanha do pará':'Brazil nut','Castanha do Pará':'Brazil nut','Chia':'Chia','Farinha de linhaça marrom':'Brown flaxseed meal','Gergelim':'Sesame','Linhaça':'Flaxseed','Macadâmia':'Macadamia','Noz':'Walnut','Pistache':'Pistachio','Semente de abóbora com sal':'Salted pumpkin seeds','Semente de girassol':'Sunflower seeds',
+ 'Azeite de oliva':'Olive oil','Creme de leite':'Cooking cream','Leite de coco':'Coconut milk','Manteiga com sal':'Salted butter','Óleo de canola':'Canola oil','Óleo de girassol':'Sunflower oil',
+ 'Açúcar mascavo':'Brown sugar','Bananada':'Banana candy','Beijinho':'Beijinho (coconut sweet)','Chocolate Bis':'Bis wafer chocolate','Chocolate meio amargo':'Dark chocolate','Geleia de fruta':'Fruit jam','Mel':'Honey','Paçoca de amendoim':'Paçoca (peanut candy)',
+ 'Tomate com orégano':'Tomato with oregano','Ovos':'Eggs','Queijo mussarela':'Mozzarella cheese','Creatina':'Creatine','Salada crua e mix de vegetais':'Raw salad and mixed vegetables','Omelete':'Omelet','Arroz branco':'White rice','Uva':'Grapes','Cuscuz ou tapioca':'Couscous or tapioca','Mamão':'Papaya','Body Protein':'Body Protein','Iogurte triplo zero':'Triple zero yogurt','Mix de frutas':'Mixed fruit',
+};
+const nome = n => NOMES[n] || n;
+
+/* ---------- celular ---------- */
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const SEM_BARRA = '*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}';
+let ifr = null;
+
+async function executar(acts){
+  const w = ifr.contentWindow, d = ifr.contentDocument; if(!d) return;
+  const c = s => { const e = d.querySelector(s); if(e) e.click(); };
+  for(const a of acts){
+    const [k, ...r] = a.split(':');
+    if(k==='pular') { /* abertura do app fica fora da linha do tempo por enquanto: termina as animações finitas na hora */
+      d.getAnimations().forEach(a=>{ try{ if(a.effect && a.effect.getComputedTiming().endTime !== Infinity) a.finish(); }catch(e){} }); continue; }
+    else if(k==='troca') c('[data-swap]');
+    else if(k==='opcao') c('[data-opt]');
+    else if(k==='salvar') { c('#shSave'); await espera(500); }
+    else if(k==='view') c(`[data-view="${r[0]}"]`);
+    else if(k==='ui') c(`[data-ui="${r[0]}:${r[1]}"]`);
+    else if(k==='orig-troca') c('.swap');
+    else if(k==='marcar') d.querySelectorAll('.mk li>button').forEach((b,i)=>{ if(i===0||i===2||i===3) b.click(); });
+    else if(k==='proxima') { const s = d.querySelector('#dieta'); if(s) s.scrollTo({left:w.innerWidth,behavior:'smooth'}); }
+    else if(k==='rolar') { const y=+r[0]; [...d.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(w.getComputedStyle(e).overflowY)).forEach(e=>{ e.scrollTop=y; }); w.scrollTo(0,y); }
+    await espera(450);
+  }
+}
+
+/* scrollIntoView dentro do iframe também rola a página da linha do tempo; aqui ele só rola o próprio app */
+function prender(w){
+  const P = w.Element.prototype; if(P.__preso) return; P.__preso = true;
+  P.scrollIntoView = function(o){
+    const d = w.document, comp = el => el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(w.getComputedStyle(el).overflowY);
+    let c = this.parentElement; while(c && c !== d.body && c !== d.documentElement && !comp(c)) c = c.parentElement;
+    const behavior = (o && typeof o === 'object' && o.behavior) || 'auto';
+    if(c && c !== d.body && c !== d.documentElement) c.scrollTo({top: this.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop, behavior});
+    else w.scrollTo({top: this.getBoundingClientRect().top + w.scrollY, behavior});
+  };
+}
+
+function abrirTela(id){
+  const x = TELAS[id]; if(!x || !ifr) return;
+  try{ localStorage.removeItem('dieta-estado-v1'); }catch(e){}
+  ifr.onload = async () => {
+    try{ prender(ifr.contentWindow); const st = ifr.contentDocument.createElement('style'); st.textContent = SEM_BARRA; ifr.contentDocument.head.appendChild(st); }catch(e){}
+    await espera(500); executar(x.t[4]);
+  };
+  const marca = 't=' + Date.now();
+  ifr.src = x.t[3] + (x.t[3].includes('?')?'&':'?') + marca;
+  /* prende a rolagem automática do app dentro do celular assim que o documento novo existir */
+  const alvo = ifr, ini = Date.now();
+  (function vigia(){
+    try{ const w = alvo.contentWindow; if(w && w.location.href.includes(marca)) prender(w); }catch(e){}
+    if(alvo === ifr && Date.now() - ini < 4000) setTimeout(vigia, 15);
+  })();
+  document.querySelectorAll('.tela-b').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t===id)));
+  const lg = $('#legenda'); if(lg) lg.innerHTML = `<b>${esc(x.t[1])}</b> · ${esc(x.t[2])}. It really works: tap, drag and swap.`;
+}
+
+/* ---------- fases ---------- */
+function renderTrilho(){
+  $('#trilho').innerHTML = FASES.map(f=>`<button class="no" role="tab" data-id="${f.id}" aria-selected="false" style="--c:${CORES[f.cor]}"><i>${f.n}</i><span>${esc(f.nome)}</span></button>`).join('')
+    + `<button class="no lado" role="tab" data-id="lado" aria-selected="false"><i>⇆</i><span>Screen by screen</span></button>`;
+  $('#trilho').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>irFase(b.dataset.id,true));
+}
+const idx = id => FASES.findIndex(f=>f.id===id);
+
+/* marca o item no menu e centraliza só o menu, sem mexer na rolagem da página */
+function marcar(id){
+  const tr = $('#trilho');
+  tr.querySelectorAll('[data-id]').forEach(b=>{ const on=b.dataset.id===id; b.setAttribute('aria-selected',String(on));
+    if(on) tr.scrollTo({left: b.offsetLeft - (tr.clientWidth - b.offsetWidth)/2, behavior:'smooth'}); });
+}
+
+function irFase(id, rolar, tela){
+  if(id==='lado'){
+    marcar('lado'); $('#faseWrap').hidden = true; $('#lado').hidden = false; ifr = null;
+    history.replaceState(null,'','#lado');
+    if(rolar) setTimeout(()=>$('#lado').scrollIntoView({behavior:'smooth',block:'start'}),0);
+    return;
+  }
+  const f = FASES[idx(id)]; if(!f) return;
+  $('#faseWrap').hidden = false; $('#lado').hidden = true;
+  marcar(id);
+  const art = $('#fase'); art.style.setProperty('--c', CORES[f.cor]);
+  const ant = FASES[idx(id)-1], prox = FASES[idx(id)+1];
+  art.innerHTML = `
+   <div class="fase-grid">
+     <div class="fase-txt">
+       <div class="eyebrow">${esc(f.n)} · ${esc(f.nome)}</div>
+       <h2>${esc(f.titulo)}</h2>
+       <p class="res">${esc(f.resumo)}</p>
+       <div class="citacao">“${esc(f.citacao)}”<cite>What I asked for, lightly edited and translated.</cite></div>
+       <ul class="porques">${f.porques.map(p=>`<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join('')}</ul>
+       <div class="telas-h"><div class="eyebrow">Screens in this version</div><small>Tap to open on the phone</small></div>
+       <div class="telas">${f.telas.map(t=>`<button class="tela-b${t[5]?' larga':''}" data-t="${t[0]}" aria-pressed="false"><div class="th"><img src="../telas/${t[0]}.jpg" alt="${esc(t[1])}" loading="lazy"></div><span>${esc(t[1])}<small>${esc(t[2])}</small></span></button>`).join('')}</div>
+       <div class="nav-fase">${ant?`<button class="btn sec" data-go="${ant.id}">← ${esc(ant.n)}</button>`:''}${prox?`<button class="btn" data-go="${prox.id}">${esc(prox.n)} · ${esc(prox.nome)} →</button>`:''}</div>
+     </div>
+     <div class="lado-fone">
+       <div class="fone"><div class="tela"><iframe id="ifr" title="Interactive version"></iframe></div></div>
+       <p class="legenda" id="legenda"></p>
+     </div>
+   </div>`;
+  ifr = $('#ifr');
+  art.querySelectorAll('.tela-b').forEach(b=>b.onclick=()=> TELAS[b.dataset.t].t[3] ? abrirTela(b.dataset.t) : ampliar(0,[b.dataset.t]));
+  art.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>irFase(b.dataset.go,true));
+  abrirTela(tela || f.telas[0][0]);
+  if(rolar || location.hash) history.replaceState(null,'','#'+id);
+  if(rolar) setTimeout(()=>art.scrollIntoView({behavior:'smooth',block:'start'}),0);
+}
+
+/* ---------- lado a lado + ampliar ---------- */
+let ordem = [], atual = 0;
+function renderComp(){
+  const cab = `<tr><th class="lin"></th>${FASES.map(f=>`<th>${esc(f.n)}<small>${esc(f.nome)}</small></th>`).join('')}</tr>`;
+  const linhas = COMP.map(([nome, ids], r) => { let p = 0; return `<tr><th class="lin">${esc(nome)}</th>${ids.map((id, c)=>{
+    if(!id) return `<td><div class="vazio">${ids.slice(0,c).some(Boolean) ? 'no change' : 'didn’t exist yet'}</div></td>`;
+    return `<td><button data-r="${r}" data-p="${p++}" aria-label="Enlarge ${esc(nome)} ${esc(TELAS[id].f.n)}"><div class="th"><img src="../telas/${id}.jpg" alt="" loading="lazy"></div></button></td>`;
+  }).join('')}</tr>`; }).join('');
+  $('#comp').innerHTML = `<table>${cab}${linhas}</table>`;
+  /* cada linha é uma sequência: a tela ampliada mostra a versão anterior e a seguinte da mesma linha */
+  $('#comp').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>ampliar(+b.dataset.p, COMP[+b.dataset.r][1].filter(Boolean)));
+}
+function vizinha(el, id){
+  el.hidden = !id; if(!id) return;
+  const x = TELAS[id];
+  el.querySelector('img').src = `../telas/${id}.jpg`;
+  el.querySelector('span').textContent = `${x.f.n} · ${x.t[1]}`;
+}
+function ampliar(i, lista){
+  if(lista) ordem = lista;
+  if(i < 0 || i >= ordem.length) return;
+  atual = i;
+  const x = TELAS[ordem[atual]];
+  $('#lbImg').src = `../telas/${ordem[atual]}.jpg`;
+  $('#lbImg').alt = x.t[1];
+  $('#lbCap').innerHTML = `<b>${esc(x.f.n)} · ${esc(x.t[1])}</b>${esc(x.t[2])}`;
+  vizinha($('#lbVA'), ordem[atual-1]); vizinha($('#lbVP'), ordem[atual+1]);
+  $('#lbA').disabled = atual===0; $('#lbP').disabled = atual===ordem.length-1;
+  $('#lb').classList.add('on'); document.body.classList.add('travado');
+}
+$('#lbVA').onclick = () => ampliar(atual-1);
+$('#lbVP').onclick = () => ampliar(atual+1);
+const fechar = () => { $('#lb').classList.remove('on'); document.body.classList.remove('travado'); };
+$('#lbX').onclick = fechar;
+$('#lb').onclick = e => { if(e.target.id==='lb') fechar(); };
+$('#lbA').onclick = () => ampliar(atual-1);
+$('#lbP').onclick = () => ampliar(atual+1);
+$('#lbAbrir').onclick = () => { const id = ordem[atual]; fechar(); irFase(TELAS[id].f.id, true, TELAS[id].t[3] ? id : null); };
+document.addEventListener('keydown', e => { if(!$('#lb').classList.contains('on')) return;
+  if(e.key==='Escape') fechar(); if(e.key==='ArrowLeft') ampliar(atual-1); if(e.key==='ArrowRight') ampliar(atual+1); });
+
+/* ---------- perguntas e ícones ---------- */
+function renderPerguntas(){
+  $('#perguntasGrid').innerHTML = PERGUNTAS.map(p=>`<div class="pergunta" style="--c:${CORES[p[2]]}"><q>${esc(p[0])}</q><div class="f">${esc(p[1])}</div></div>`).join('');
+}
+const svg = n => `<svg viewBox="0 0 64 64">${(window.ICONES||{})[n]||''}</svg>`;
+async function renderIcones(){
+  const hero = ['Arroz branco cozido','Feijão cozido','Uva itália','Pão de forma','Ovos de galinha','Banana'];
+  $('#anel').innerHTML = hero.map((n,i)=>`<div class="bo" style="--a:${i*60-90}deg;--c:${CORES[i]}">${svg(n)}</div>`).join('');
+  let grupos = {};
+  try{ grupos = await (await fetch('../../conceitos/icones/alimentos.json')).json(); }catch(e){}
+  const todos = []; Object.entries(grupos).forEach(([g,l],gi)=>l.forEach(n=>todos.push({n,c:CORES[gi%6]})));
+  const am = ['Brie','Cottage','Mussarela','Parmesão','Abacate','Kiwi','Grão de bico cozido','Batata doce cozida','Castanha do Pará','Granola','Tapioca','Morango'];
+  $('#amostra').innerHTML = am.filter(n=>(window.ICONES||{})[n]).map((n,i)=>`<div class="ic-c" title="${esc(nome(n))}" style="--c:${CORES[i%6]}">${svg(n)}</div>`).join('');
+  $('#ics').addEventListener('toggle', () => { if($('#icGrid').childElementCount) return;
+    $('#icGrid').innerHTML = todos.map(t=>`<div class="ic"><div class="ic-c" style="--c:${t.c}">${svg(t.n)}</div>${esc(nome(t.n))}</div>`).join(''); });
+}
+
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+document.querySelectorAll('[data-idioma]').forEach(a => a.addEventListener('click', () => { a.hash = location.hash; }));
+renderTrilho(); renderComp(); renderPerguntas(); renderIcones();
+const h = location.hash.slice(1);
+irFase(FASES.some(f=>f.id===h) || h==='lado' ? h : 'v0', false);
+</script>
+</body>
+</html>
